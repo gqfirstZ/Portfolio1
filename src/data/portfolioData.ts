@@ -1081,6 +1081,8 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const TOOLS_LIST = [
   { name: 'Super Annotate', note: { th: 'ประเมินวิดีโอและข้อมูลภาพ', en: 'Video & visual annotation' } },
+  { name: 'Labelbox', note: { th: 'Morpheus · ประเมินสื่อโฆษณาและข้อมูลภาพ', en: 'Morpheus · Ad & visual data evaluation' } },
+  { name: 'Annotation Tools', note: { th: 'Rekan Remote · ประเมิน LLM & Safety', en: 'Rekan Remote · LLM & safety evaluation' } },
   { name: 'LOFT 2.0', note: { th: 'ถอดเสียงและลงเวลา ASR', en: 'ASR transcription & timestamps' } },
   { name: 'Data plus', note: { th: 'จัดการชุดข้อมูล Multimodal', en: 'Multimodal data workflows' } },
   { name: 'Phrase TMS', note: { th: 'ตรวจแปลเกมและคุม Glossary', en: 'Localization QA & glossary' } },
