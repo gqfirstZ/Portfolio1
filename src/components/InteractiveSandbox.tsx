@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Check, Eye, Pause, Play, RotateCcw } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   Language,
   SANDBOX_ASR_SEGMENTS,
@@ -85,30 +86,26 @@ export function InteractiveSandbox({
     SANDBOX_LOCALIZATION_DEFECTS[0];
 
   return (
-    <section id="sandbox" className="py-20 md:py-28 bg-[#EEF1E8]/75 border-t border-[#DCE2D4]">
-      <div className="max-w-[1160px] mx-auto px-6">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#2E5A44]">
-              {lang === 'th' ? '02. พื้นที่ทดลองแบบ Interactive' : '02. Interactive Evaluation Sandbox'}
+    <section id="sandbox" className="py-24 md:py-32 bg-[#EEF1E8]/55 border-t border-[#DCE2D4]/80">
+      <div className="max-w-[1120px] mx-auto px-6">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div className="max-w-xl">
+            <p className="text-xs tracking-[0.06em] font-medium text-[#2E5A44]">
+              Live Evaluation Demo
             </p>
-            <h2 className="mt-2 font-serif text-3xl md:text-4xl font-medium tracking-tight text-[#1B261E]">
-              {lang === 'th'
-                ? 'สัมผัสวิธีคิดและมาตรฐานการตรวจงานจริง'
-                : 'Experience how I evaluate AI outputs firsthand'}
+            <h2 className="mt-2.5 font-serif text-3xl md:text-4xl font-normal tracking-tight text-[#1B261E]">
+              Try my evaluation workflows firsthand
             </h2>
-            <p className="mt-3 text-base text-[#4E5D52] leading-relaxed">
-              {lang === 'th'
-                ? 'จำลอง 4 เวิร์กโฟลว์หลักจากประสบการณ์ทำงานจริง เพื่อให้ผู้ว่าจ้างและทีม AI เห็นวิธีตัดสินใจในเคสกำกวม การให้คะแนนตาม Rubric และการดักจับบั๊กก่อนส่งมอบ'
-                : 'Four hands-on simulations modeled directly on my real project workflows—demonstrating how I handle ambiguous prompts, multi-axis rubrics, Thai rendering bugs, and ASR diarization.'}
+            <p className="mt-3 text-sm md:text-[15px] text-[#4E5D52] leading-relaxed">
+              Test four interactive simulations modeled directly on my real AI evaluation and QA projects.
             </p>
           </div>
 
           {/* Sandbox Mode Tabs */}
           <div
             role="tablist"
-            aria-label={lang === 'th' ? 'เลือกโหมดทดลองงาน' : 'Select sandbox workflow'}
-            className="flex flex-wrap items-center gap-1.5 p-1.5 bg-[#F7F8F4] border border-[#DCE2D4] rounded-xl self-start lg:self-auto"
+            aria-label="Select sandbox workflow"
+            className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#DCE2D4] pb-2 self-start lg:self-auto"
           >
             {tabs.map((tab) => {
               const isSelected = activeTab === tab.id;
@@ -119,10 +116,10 @@ export function InteractiveSandbox({
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => onChangeTab(tab.id)}
-                  className={`px-3.5 py-2 text-xs font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`pb-1.5 -mb-[9px] text-xs font-medium border-b-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     isSelected
-                      ? 'bg-[#2E5A44] text-[#F7F8F4]'
-                      : 'text-[#4E5D52] hover:text-[#1B261E] hover:bg-[#EEF1E8]'
+                      ? 'border-[#2E5A44] text-[#1B261E]'
+                      : 'border-transparent text-[#68776B] hover:text-[#1B261E]'
                   }`}
                 >
                   {tab.label[lang]}
@@ -133,7 +130,15 @@ export function InteractiveSandbox({
         </div>
 
         {/* Sandbox Workspace Container */}
-        <div className="mt-10 bg-[#FFFFFF] border border-[#DCE2D4] rounded-2xl p-6 md:p-8">
+        <div className="mt-10 bg-[#FFFFFF] border border-[#DCE2D4]/90 rounded-[4px] p-6 md:p-9">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeTab}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.2, ease: 'easeOut' }}
+            >
           {/* TAB 1: LLM Safety & Pairwise Evaluation */}
           {activeTab === 'llm' && (
             <div>
@@ -734,6 +739,8 @@ export function InteractiveSandbox({
               </div>
             </div>
           )}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </section>

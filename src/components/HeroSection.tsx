@@ -1,9 +1,7 @@
 import { useState } from 'react';
-import { ArrowDownRight, ArrowUpRight, Check, Copy, Download, Linkedin, Mail } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
-  HERO_COPY,
   Language,
-  MODALITIES,
   PROFILE,
   PROOF_METRICS,
   RESUME_PDF_PATH,
@@ -14,239 +12,176 @@ interface HeroSectionProps {
   onJumpToSandbox: (tabId: 'llm' | 'image' | 'localization' | 'asr') => void;
 }
 
+interface CollagePair {
+  id: string;
+  label: string;
+  mainImage: string;
+  mainAlt: string;
+  mainPosition: string;
+  insetImage: string;
+  insetAlt: string;
+  insetPosition: string;
+  sandboxTab: 'llm' | 'image' | 'localization' | 'asr';
+}
+
+const COLLAGE_PAIRS: CollagePair[] = [
+  {
+    id: 'multimodal-asr',
+    label: 'Human Signal · SIGMA AI',
+    mainImage: '/assets/aistudio/Human_signal_75156ecc.png',
+    mainAlt: 'Human Signal 5-dimension visual evaluation screen showing Thai Pad Thai brief',
+    mainPosition: 'object-center',
+    insetImage: '/assets/aistudio/Transcript_segment_with_tools_datacompute_0a3e3a2c.png',
+    insetAlt: 'DataCompute audio waveform segmentation and Thai ASR workspace',
+    insetPosition: 'object-left-top',
+    sandboxTab: 'image',
+  },
+  {
+    id: 'ranking-llm',
+    label: 'Human Signal · Rekan Remote',
+    mainImage: '/assets/aistudio/Human_signal1_2589e7db.png',
+    mainAlt: 'Human Signal side-by-side image preference ranking for Thai Khao Lam campaign',
+    mainPosition: 'object-center',
+    insetImage: '/assets/aistudio/__________2026-11-26_094122_23939953.png',
+    insetAlt: 'Rekan Remote multimodal LLM side-by-side response comparison interface',
+    insetPosition: 'object-left-top',
+    sandboxTab: 'llm',
+  },
+];
+
 export function HeroSection({ lang, onJumpToSandbox }: HeroSectionProps) {
-  const [activeModalityId, setActiveModalityId] = useState<'text' | 'image' | 'video' | 'audio'>('text');
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [pairIndex, setPairIndex] = useState(0);
+  const currentPair = COLLAGE_PAIRS[pairIndex];
 
-  const activeModality =
-    MODALITIES.find((item) => item.id === activeModalityId) ?? MODALITIES[0];
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopiedEmail(true);
-      window.setTimeout(() => setCopiedEmail(false), 2000);
-    } catch {
-      setCopiedEmail(false);
-    }
-  };
-
-  const modalityToSandboxTab: Record<'text' | 'image' | 'video' | 'audio', 'llm' | 'image' | 'localization' | 'asr'> = {
-    text: 'llm',
-    image: 'image',
-    video: 'localization',
-    audio: 'asr',
+  const handleCyclePair = () => {
+    setPairIndex((prev) => (prev + 1) % COLLAGE_PAIRS.length);
   };
 
   return (
-    <section id="top" className="pt-10 pb-16 md:pt-14 md:pb-24">
-      <div className="max-w-[1160px] mx-auto px-6">
-        {/* Top Kicker */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-[#DCE2D4]">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-[#4E5D52]">
-            <span className="font-medium text-[#1B261E]">{PROFILE.fullName}</span>
-            <span aria-hidden="true" className="text-[#B6C2AB]">·</span>
-            <span>{HERO_COPY.kicker[lang]}</span>
-            <span aria-hidden="true" className="hidden sm:inline text-[#B6C2AB]">·</span>
-            <span className="hidden sm:inline text-[#2E5A44] font-medium">{PROFILE.availability[lang]}</span>
-          </div>
-        </div>
-
-        {/* Split-Screen Hero */}
-        <div className="mt-10 md:mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-          {/* Left Column: Editorial Typography & Direct Actions */}
-          <div className="lg:col-span-7 flex flex-col justify-between">
-            <div>
-              <h1 className="font-serif text-[clamp(2.15rem,4vw,3.45rem)] leading-[1.15] tracking-tight text-[#1B261E] font-medium">
-                {HERO_COPY.headline[lang]}
-              </h1>
-
-              <p className="mt-6 text-base md:text-[17px] leading-[1.75] text-[#4E5D52] max-w-[62ch]">
-                {HERO_COPY.lead[lang]}
-              </p>
-
-              {/* Primary + Secondary CTAs */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <a
-                  href="#works"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-medium text-[#F7F8F4] bg-[#2E5A44] hover:bg-[#234735] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E5A44]"
+    <section id="top" className="pt-12 pb-20 md:pt-24 md:pb-28">
+      <div className="max-w-[1120px] mx-auto px-6">
+        {/* Editorial Asymmetric Split: Layered Visual Collage Left, Serene Typography Right */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left Column: Overlapping Dual-Frame Editorial Collage */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5"
+          >
+            <div className="relative mx-auto max-w-[430px] lg:max-w-none pb-6">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentPair.id}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="relative"
                 >
-                  <span>{HERO_COPY.primaryCta[lang]}</span>
-                  <ArrowDownRight className="w-4 h-4" />
-                </a>
+                  {/* Primary Vertical Editorial Frame */}
+                  <button
+                    type="button"
+                    onClick={handleCyclePair}
+                    aria-label="Switch featured real-work visual preview"
+                    className="block w-[82%] aspect-[4/5] overflow-hidden rounded-[2px] bg-[#EEF1E8] shadow-[0_14px_40px_rgba(27,38,30,0.06)] cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E5A44]"
+                  >
+                    <img
+                      src={currentPair.mainImage}
+                      alt={currentPair.mainAlt}
+                      referrerPolicy="no-referrer"
+                      className={`w-full h-full object-cover ${currentPair.mainPosition} transition-transform duration-700 group-hover:scale-[1.03]`}
+                    />
+                  </button>
 
-                <a
-                  href={RESUME_PDF_PATH}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 text-sm font-medium text-[#1B261E] bg-[#EEF1E8] hover:bg-[#E3E8DB] border border-[#DCE2D4] rounded-lg transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E5A44]"
+                  {/* Overlapping Inset Detail Frame */}
+                  <button
+                    type="button"
+                    onClick={handleCyclePair}
+                    aria-label="Switch overlapping workspace capture"
+                    className="absolute right-0 bottom-5 w-[47%] aspect-[4/4] overflow-hidden rounded-[2px] border-[6px] border-[#F7F8F4] bg-[#FFFFFF] shadow-[0_14px_34px_rgba(27,38,30,0.10)] cursor-pointer group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E5A44]"
+                  >
+                    <img
+                      src={currentPair.insetImage}
+                      alt={currentPair.insetAlt}
+                      referrerPolicy="no-referrer"
+                      className={`w-full h-full object-cover ${currentPair.insetPosition} transition-transform duration-700 group-hover:scale-[1.04]`}
+                    />
+                  </button>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Whisper-Quiet Editorial Caption & Subtle Switcher */}
+              <div className="mt-5 flex items-center justify-between gap-4 text-xs text-[#68776B]">
+                <span>{currentPair.label}</span>
+                <button
+                  type="button"
+                  onClick={handleCyclePair}
+                  className="text-[#2E5A44] hover:text-[#1B261E] transition-colors cursor-pointer whitespace-nowrap"
                 >
-                  <Download className="w-4 h-4 text-[#2E5A44]" />
-                  <span>{HERO_COPY.secondaryCta[lang]}</span>
-                </a>
+                  Next capture ({pairIndex + 1}/{COLLAGE_PAIRS.length})
+                </button>
               </div>
             </div>
+          </motion.div>
 
-            {/* Quick Accessible Social & Direct Contact Strip */}
-            <div className="mt-10 pt-6 border-t border-[#DCE2D4] flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-[#4E5D52]">
-              <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[#1B261E] hover:text-[#2E5A44] transition-colors whitespace-nowrap"
-              >
-                <Linkedin className="w-4 h-4 text-[#2E5A44]" />
-                <span>LinkedIn</span>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
-              </a>
+          {/* Right Column: Serene High-Whitespace Editorial Copy */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 lg:pl-8"
+          >
+            <p className="text-xs sm:text-[13px] tracking-[0.06em] text-[#2E5A44] font-medium">
+              {PROFILE.fullName} · {PROFILE.title[lang]}
+            </p>
 
-              <a
-                href={PROFILE.upworkUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[#1B261E] hover:text-[#2E5A44] transition-colors whitespace-nowrap"
-              >
-                <span className="font-serif font-semibold text-[#2E5A44] text-sm leading-none">
-                  Up
-                </span>
-                <span>Upwork (5.0)</span>
-                <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
-              </a>
+            <h1 className="mt-4 font-serif text-[clamp(2.35rem,4.5vw,3.75rem)] leading-[1.12] tracking-[-0.02em] text-[#1B261E] font-normal max-w-[15ch]">
+              Thoughtful evaluation for AI that earns trust.
+            </h1>
 
+            <p className="mt-6 text-[15px] md:text-base leading-[1.8] text-[#4E5D52] max-w-[46ch]">
+              LLM safety, multimodal image rubrics, video localization, and Thai–English ASR—crafted with care for global AI teams.
+            </p>
+
+            {/* Clean Single Focal CTA + Quiet Editorial Links */}
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
               <a
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex items-center gap-2 text-[#1B261E] hover:text-[#2E5A44] transition-colors"
+                href="#works"
+                className="inline-flex items-center justify-center px-7 py-3.5 text-[13px] font-medium tracking-[0.06em] text-[#F7F8F4] bg-[#2E5A44] hover:bg-[#234735] rounded-[3px] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2E5A44]"
               >
-                <Mail className="w-4 h-4 text-[#2E5A44]" />
-                <span className="truncate max-w-[240px] sm:max-w-none">{PROFILE.email}</span>
+                Explore Selected Work
               </a>
 
               <button
                 type="button"
-                onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#4E5D52] hover:text-[#1B261E] transition-colors cursor-pointer whitespace-nowrap"
+                onClick={() => onJumpToSandbox(currentPair.sandboxTab)}
+                className="py-1 text-[13px] font-medium text-[#1B261E] border-b border-[#2E5A44]/40 hover:border-[#2E5A44] hover:text-[#2E5A44] transition-colors cursor-pointer whitespace-nowrap"
               >
-                {copiedEmail ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[#265C3E]" />
-                    <span className="text-[#265C3E]">
-                      {lang === 'th' ? 'คัดลอกอีเมลแล้ว' : 'Email copied'}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>{lang === 'th' ? 'คัดลอกอีเมล' : 'Copy email'}</span>
-                  </>
-                )}
+                Try Live Demo
               </button>
+
+              <a
+                href={RESUME_PDF_PATH}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-1 text-[13px] font-medium text-[#4E5D52] border-b border-transparent hover:border-[#2E5A44] hover:text-[#1B261E] transition-colors whitespace-nowrap"
+              >
+                Resume PDF
+              </a>
             </div>
-          </div>
-
-          {/* Right Column: Matching-Height Interactive Modality Overview Card */}
-          <div className="lg:col-span-5 flex">
-            <div className="w-full h-full bg-[#EEF1E8] border border-[#DCE2D4] rounded-2xl p-6 md:p-7 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-4 pb-4 border-b border-[#DCE2D4]">
-                  <div>
-                    <p className="text-xs font-medium text-[#68776B]">
-                      {lang === 'th' ? 'ความเชี่ยวชาญ 4 รูปแบบข้อมูล' : '4-Modality Practice Overview'}
-                    </p>
-                    <p className="mt-1 text-base font-semibold text-[#1B261E]">
-                      {lang === 'th' ? 'เลือกดูตัวอย่างมาตรฐานงานแต่ละสาย' : 'Inspect benchmark & rubric focus'}
-                    </p>
-                  </div>
-                  <span className="font-mono text-xs text-[#2E5A44] tabular-nums shrink-0">
-                    TH / EN
-                  </span>
-                </div>
-
-                {/* Interactive Modality Selector Tabs */}
-                <div
-                  role="tablist"
-                  aria-label={lang === 'th' ? 'ประเภทข้อมูล AI' : 'AI Data Modalities'}
-                  className="mt-5 grid grid-cols-2 gap-2"
-                >
-                  {MODALITIES.map((item) => {
-                    const isActive = item.id === activeModality.id;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={isActive}
-                        onClick={() => setActiveModalityId(item.id)}
-                        className={`px-3.5 py-2.5 text-left text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap truncate ${
-                          isActive
-                            ? 'bg-[#FFFFFF] text-[#1B261E] border-[#C6D0BC]'
-                            : 'bg-transparent text-[#4E5D52] border-transparent hover:bg-[#E3E8DB] hover:text-[#1B261E]'
-                        }`}
-                      >
-                        {item.label[lang]}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Selected Modality Details */}
-                <div className="mt-6 pt-5 border-t border-[#DCE2D4]">
-                  <div className="flex items-baseline justify-between gap-4">
-                    <span className="font-serif text-3xl font-medium text-[#1B261E] tabular-nums">
-                      {activeModality.metric}
-                    </span>
-                    <span className="text-xs text-[#68776B] text-right truncate">
-                      {activeModality.tools}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm font-medium text-[#2E5A44]">
-                    {activeModality.metricLabel[lang]}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#4E5D52]">
-                    {activeModality.summary[lang]}
-                  </p>
-
-                  <ul className="mt-5 space-y-2.5 text-xs text-[#1B261E]">
-                    {activeModality.rubricSample.map((point, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5">
-                        <span className="font-mono text-[#2E5A44] tabular-nums shrink-0">
-                          0{idx + 1}
-                        </span>
-                        <span className="leading-relaxed text-[#37443B]">{point[lang]}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-[#DCE2D4] flex items-center justify-between gap-4">
-                <span className="text-xs text-[#4E5D52]">
-                  {lang === 'th' ? 'อยากเห็นขั้นตอนการให้คะแนนจริง?' : 'Want to test this workflow?'}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => onJumpToSandbox(modalityToSandboxTab[activeModality.id])}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#2E5A44] hover:text-[#1B261E] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <span>{HERO_COPY.trySandbox[lang]}</span>
-                  <ArrowDownRight className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Full-Width 4-Column Quantitative Proof Strip Below Hero Split */}
-        <div className="mt-14 pt-8 border-t border-[#DCE2D4] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* Serene Full-Width Proof Strip Below */}
+        <div className="mt-20 md:mt-24 pt-10 border-t border-[#DCE2D4]/80 grid grid-cols-2 lg:grid-cols-4 gap-8">
           {PROOF_METRICS.map((metric, idx) => (
             <div key={idx} className="flex flex-col">
-              <span className="font-serif text-3xl md:text-[34px] font-medium text-[#1B261E] tracking-tight tabular-nums">
+              <span className="font-serif text-3xl md:text-[34px] font-normal text-[#1B261E] tracking-tight tabular-nums">
                 {metric.value}
               </span>
-              <span className="mt-1.5 text-sm font-semibold text-[#1B261E]">
+              <span className="mt-1.5 text-xs sm:text-sm text-[#4E5D52]">
                 {metric.label[lang]}
-              </span>
-              <span className="mt-1 text-xs leading-relaxed text-[#4E5D52]">
-                {metric.context[lang]}
               </span>
             </div>
           ))}

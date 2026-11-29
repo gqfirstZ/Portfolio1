@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { ContactSection } from './components/ContactSection';
 import { ExperienceAndSkills } from './components/ExperienceAndSkills';
 import { Footer } from './components/Footer';
@@ -21,23 +22,25 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8F4] text-[#1B261E]">
-      <Header lang={lang} />
-      <main>
-        <HeroSection
-          lang={lang}
-          onJumpToSandbox={handleJumpToSandbox}
-        />
-        <InteractiveWorks lang={lang} onJumpToSandbox={handleJumpToSandbox} />
-        <InteractiveSandbox
-          lang={lang}
-          activeTab={sandboxTab}
-          onChangeTab={setSandboxTab}
-        />
-        <ExperienceAndSkills lang={lang} />
-        <ContactSection lang={lang} />
-      </main>
-      <Footer lang={lang} />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#F7F8F4] text-[#1B261E]">
+        <Header lang={lang} />
+        <main>
+          <HeroSection
+            lang={lang}
+            onJumpToSandbox={handleJumpToSandbox}
+          />
+          <InteractiveWorks lang={lang} onJumpToSandbox={handleJumpToSandbox} />
+          <InteractiveSandbox
+            lang={lang}
+            activeTab={sandboxTab}
+            onChangeTab={setSandboxTab}
+          />
+          <ExperienceAndSkills lang={lang} />
+          <ContactSection lang={lang} />
+        </main>
+        <Footer lang={lang} />
+      </div>
+    </MotionConfig>
   );
 }

@@ -410,6 +410,54 @@ export const WORK_EVIDENCE_GALLERY: WorkEvidenceItem[] = [
     ],
   },
   {
+    id: 'ev-rekan-quality',
+    src: '/assets/aistudio/__________2026-11-26_094113_c2092e62.png',
+    company: 'Rekan Remote',
+    platform: 'Multimodal Quality & Truthfulness UI',
+    category: 'llm',
+    caseStudyId: 'rekan-llm-safety',
+    title: {
+      th: 'ตรวจสอบคุณภาพและการสร้างข้อมูลเท็จของโมเดล Multimodal (Quality Checks)',
+      en: 'Multimodal LLM Quality Checks & Truthfulness Audit',
+    },
+    caption: {
+      th: 'หน้าจอประเมินคำตอบจากพรอมต์ภาพร้านกาแฟ (Preet’s Coffee) ตรวจสอบ 4 แกนหลัก: Image Understanding, Instruction Following, Concision และ Truthfulness เพื่อจับการสร้างประวัติแบรนด์เท็จ (Hallucination)',
+      en: 'Actual Rekan Remote evaluation screen auditing a multimodal storefront prompt ("Preet’s Coffee") across Image Understanding, Instruction Following, Concision, Truthfulness, and Overall Satisfaction to catch brand-history hallucinations.',
+    },
+    alt: {
+      th: 'ภาพหน้าจอ Rekan Remote แสดงการตรวจ Quality Checks ของคำตอบ LLM จากภาพหน้าร้าน Preet’s Coffee ครบทั้ง Image Understanding, Instruction Following, Concision และ Truthfulness',
+      en: 'Actual Rekan Remote LLM Quality Checks interface evaluating Response A for a Preet’s Coffee storefront image across Image Understanding, Instruction Following, Concision, Truthfulness, and Overall Rating',
+    },
+    highlights: [
+      { th: '4-axis Quality Checks + Overall Satisfaction Rating', en: '4-axis Quality Checks + Overall Satisfaction Rating' },
+      { th: 'Visual grounding & hallucination detection', en: 'Visual grounding & hallucination detection' },
+    ],
+  },
+  {
+    id: 'ev-rekan-pairwise',
+    src: '/assets/aistudio/__________2026-11-26_094122_23939953.png',
+    company: 'Rekan Remote',
+    platform: 'Side-by-Side Pairwise Comparison UI',
+    category: 'llm',
+    caseStudyId: 'rekan-llm-safety',
+    title: {
+      th: 'เปรียบเทียบคำตอบ LLM แบบ Side-by-Side พร้อมสเกล 7 ระดับและคำอธิบายเหตุผล',
+      en: 'Side-by-Side LLM Response Comparison & Rationale',
+    },
+    caption: {
+      th: 'หน้าจอเปรียบเทียบคำตอบ A (อ่านป้ายร้านถูกแต่แต่งข้อมูลเสริม) กับคำตอบ B (ระบุแบรนด์ผิดเป็น Starbucks) บนสเกลเปรียบเทียบ 7 ระดับ พร้อมช่องเขียนข้อสังเกตเชิงเหตุผลก่อนส่งงาน',
+      en: 'Actual Rekan Remote side-by-side preference interface comparing Response A (correct visual sign read with fabricated history) vs. Response B (misidentified as Starbucks) on a 7-point satisfaction scale with structured rationale.',
+    },
+    alt: {
+      th: 'ภาพหน้าจอ Rekan Remote ขั้นตอน Compare the responses เปรียบเทียบคำตอบ A และ B จากภาพ Preet’s Coffee ด้วยสเกล 7 ระดับพร้อมช่องเขียนเหตุผล',
+      en: 'Actual Rekan Remote side-by-side LLM comparison screen contrasting Response A and Response B for a Preet’s Coffee image with a 7-point preference scale and rationale box',
+    },
+    highlights: [
+      { th: '7-point Likert preference scale (A vs. B)', en: '7-point Likert preference scale (A vs. B)' },
+      { th: 'Concise written justification for nuanced trade-offs', en: 'Concise written justification for nuanced trade-offs' },
+    ],
+  },
+  {
     id: 'ev-sigma-datacompute',
     src: '/assets/aistudio/Transcript_segment_with_tools_datacompute_0a3e3a2c.png',
     company: 'SIGMA AI · DataCompute',
@@ -642,7 +690,11 @@ export const CASE_STUDIES: CaseStudy[] = [
       { step: '03', detail: { th: 'เขียนโน้ตอธิบาย Edge Case เพื่อช่วยปรับจูน Guideline', en: 'Author clear edge-case rationales to strengthen guidelines' } },
     ],
     sandboxTabId: 'llm',
-    evidenceImages: [WORK_EVIDENCE_GALLERY[2]],
+    evidenceImages: [
+      WORK_EVIDENCE_GALLERY[3],
+      WORK_EVIDENCE_GALLERY[4],
+      WORK_EVIDENCE_GALLERY[2],
+    ],
   },
   {
     id: 'lilt-video-localization',
@@ -811,7 +863,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       { step: '03', detail: { th: 'ส่งรายงานจุดต้องแก้ไขพร้อมเหตุผลที่ชัดเจนให้ทีม QA', en: 'Deliver actionable rework flags & QA pattern summaries' } },
     ],
     sandboxTabId: 'asr',
-    evidenceImages: [WORK_EVIDENCE_GALLERY[3], WORK_EVIDENCE_GALLERY[4]],
+    evidenceImages: [WORK_EVIDENCE_GALLERY[5], WORK_EVIDENCE_GALLERY[6]],
   },
 ];
 

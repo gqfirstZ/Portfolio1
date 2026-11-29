@@ -29,33 +29,25 @@ export function ContactSection({ lang }: ContactSectionProps) {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-28 border-t border-[#DCE2D4]">
-      <div className="max-w-[1160px] mx-auto px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+    <section id="contact" className="py-24 md:py-32 border-t border-[#DCE2D4]/80">
+      <div className="max-w-[1120px] mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Column: Warm Approachable Greeting */}
           <div className="lg:col-span-5">
-            <p className="text-sm font-medium text-[#2E5A44]">
-              {lang === 'th' ? '05. ติดต่อและชวนร่วมงาน' : '05. Get in Touch'}
-            </p>
-            <h2 className="mt-2 font-serif text-3xl md:text-4xl font-medium tracking-tight text-[#1B261E]">
-              {lang === 'th'
-                ? 'ยินดีพูดคุยและร่วมงานกันอย่างเป็นกันเองครับ'
-                : "Let's talk about your next AI data project"}
+            <p className="text-xs tracking-[0.06em] font-medium text-[#2E5A44]">Get in Touch</p>
+            <h2 className="mt-2.5 font-serif text-3xl md:text-4xl font-normal tracking-tight text-[#1B261E]">
+              Let&apos;s talk about your next AI data project
             </h2>
-            <p className="mt-4 text-base leading-relaxed text-[#4E5D52]">
-              {lang === 'th'
-                ? 'ไม่ว่าคุณกำลังมองหาคนช่วยประเมินผลลัพธ์ LLM, ตรวจคุณภาพข้อมูลภาพ/วิดีโอ/เสียง, งานแปลและ Localization QA ไทย–อังกฤษ หรือแค่อยากทักทายสอบถามคิวงาน สามารถทักมาได้ทุกช่องทางที่สะดวกเลยครับ ปกติตอบกลับภายใน 24 ชั่วโมง'
-                : 'Whether you need reliable LLM evaluation, multimodal annotation, Thai–English localization QA, or simply want to say hello and check availability, feel free to reach out through whichever channel is easiest for you. I typically reply within 24 hours.'}
+            <p className="mt-4 text-[15px] leading-[1.75] text-[#4E5D52] max-w-[44ch]">
+              Open to remote projects and full-time roles in LLM evaluation, multimodal QA, and Thai–English localization. Reach out on whichever channel suits you—I reply within 24 hours.
             </p>
-            <p className="mt-6 pt-5 border-t border-[#DCE2D4] text-xs text-[#68776B] leading-relaxed">
-              {lang === 'th'
-                ? 'ประจำอยู่ที่เชียงใหม่ (GMT+7) · คุ้นเคยกับการทำงานแบบ Remote ร่วมกับทีมต่างชาติและต่าง Timezone'
-                : 'Based in Chiang Mai, Thailand (GMT+7) · Experienced with global remote teams and async workflows.'}
+            <p className="mt-6 pt-5 border-t border-[#DCE2D4]/80 text-xs text-[#68776B] leading-relaxed">
+              Chiang Mai, Thailand (GMT+7) · Async &amp; global timezone friendly
             </p>
           </div>
 
           {/* Right Column: Accessible Social & Direct Contact Channels */}
-          <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#DCE2D4] rounded-2xl px-6 sm:px-8 py-2 divide-y divide-[#DCE2D4]">
+          <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#DCE2D4]/90 rounded-[4px] px-6 sm:px-8 py-2 divide-y divide-[#DCE2D4]/80">
             {/* LinkedIn */}
             <a
               href={PROFILE.linkedinUrl}
