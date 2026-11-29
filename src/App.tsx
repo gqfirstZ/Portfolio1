@@ -7,6 +7,7 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { InteractiveSandbox, SandboxTab } from './components/InteractiveSandbox';
 import { InteractiveWorks } from './components/InteractiveWorks';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { Language } from './data/portfolioData';
 
 export default function App() {
@@ -24,6 +25,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#F7F8F4] text-[#1B261E]">
+        <ScrollProgressBar />
         <Header lang={lang} />
         <main>
           <HeroSection

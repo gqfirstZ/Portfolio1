@@ -132,8 +132,8 @@ export function HeroSection({ lang, onJumpToSandbox }: HeroSectionProps) {
             transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-7 lg:pl-8"
           >
-            <p className="text-xs sm:text-[13px] tracking-[0.06em] text-[#2E5A44] font-medium">
-              {PROFILE.fullName} · {PROFILE.title[lang]}
+            <p className="text-xs sm:text-[13px] tracking-[0.04em] leading-relaxed text-[#2E5A44] font-medium">
+              {PROFILE.fullName} · AI Data Specialist | Data Annotation | Data Quality | Data Analysis
             </p>
 
             <h1 className="mt-4 font-serif text-[clamp(2.35rem,4.5vw,3.75rem)] leading-[1.12] tracking-[-0.02em] text-[#1B261E] font-normal max-w-[15ch]">
