@@ -101,7 +101,7 @@ export interface LanguageProficiency {
 }
 
 export const RESUME_PDF_PATH =
-  '/assets/aistudio/Kritsanakan_Sinthusakunchai_Data_Annotator_2a0fc4da.pdf';
+  '/assets/aistudio/Kritsanakan_Sinthusakunchai_CV_2934dd83.pdf';
 
 export const PROFILE = {
   fullName: 'Kritsanakan Sinthusakunchai',
@@ -653,7 +653,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: 'llm',
     categoryLabel: { th: 'LLM & Safety', en: 'LLM & Safety' },
     client: 'Rekan Remote',
-    period: '08/2025 – 08/2026',
+    period: '08/2025 – Present',
     role: { th: 'LLM Prompt Evaluator', en: 'LLM Prompt Evaluator' },
     title: {
       th: 'การประเมินความปลอดภัยและการปฏิเสธคำตอบของโมเดล LLM สองภาษา (ไทย–อังกฤษ)',
@@ -869,6 +869,32 @@ export const CASE_STUDIES: CaseStudy[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
+    id: 'rekan-remote',
+    period: '08/2025 – Present',
+    location: { th: 'Remote', en: 'Remote' },
+    role: { th: 'LLM Prompt Evaluator', en: 'LLM Prompt Evaluator' },
+    company: 'Rekan Remote',
+    keyResult: {
+      th: '30 งาน/วัน · ประเมิน 6–10 มิติ · 20 Edge Cases ถูกนำไปปรับคู่มือ',
+      en: '30 tasks/day · 6–10 criteria dimensions · 20 edge cases adopted',
+    },
+    bullets: [
+      {
+        th: 'ประเมินผลลัพธ์ข้อความและภาพไทย–อังกฤษวันละ 30 งานในกะ 7 ชั่วโมง ตรวจสอบตามคู่มือความปลอดภัย ประเมินพฤติกรรมการปฏิเสธ (Refusal) และความเสี่ยงในเคสที่กำกวมหรืออ่อนไหว',
+        en: 'Completed 30 evaluation tasks/day over 7-hour shifts, rating Thai/English text and image responses against safety guidelines, refusal behavior, and harmful-output risks on ambiguous cases.',
+      },
+      {
+        th: 'เปรียบเทียบคำตอบ 1–4 ตัวเลือกต่อ Prompt โดยให้คะแนนครบ 6–10 มิติอย่างสม่ำเสมอทุกงาน',
+        en: 'Compared 1–4 responses per prompt, scoring each across 6–10 criteria dimensions consistently across tasks.',
+      },
+      {
+        th: 'เขียนข้อเสนอแนะสำหรับ Edge Cases จนได้รับเลือกนำไปปรับใช้หรือขยายความในคู่มือถึง 20 รายการ ภายใต้มาตรการรักษาความลับอย่างเคร่งครัด',
+        en: 'Wrote feedback on edge cases; 20 items were adopted or led to guideline clarifications while handling sensitive material under confidentiality.',
+      },
+    ],
+    tools: ['LLM Safety', 'Multimodal Rating', 'Edge-Case Feedback'],
+  },
+  {
     id: 'human-signal',
     period: '09/2026 – 11/2026',
     location: { th: 'Remote', en: 'Remote' },
@@ -897,32 +923,6 @@ export const EXPERIENCES: ExperienceItem[] = [
       },
     ],
     tools: ['5-Dimension Rubric', 'Side-by-Side Comparison', 'Bug Reporting'],
-  },
-  {
-    id: 'rekan-remote',
-    period: '08/2025 – 08/2026',
-    location: { th: 'Remote', en: 'Remote' },
-    role: { th: 'LLM Prompt Evaluator', en: 'LLM Prompt Evaluator' },
-    company: 'Rekan Remote',
-    keyResult: {
-      th: '30 งาน/วัน · ประเมิน 6–10 มิติ · 20 Edge Cases ถูกนำไปปรับคู่มือ',
-      en: '30 tasks/day · 6–10 criteria dimensions · 20 edge cases adopted',
-    },
-    bullets: [
-      {
-        th: 'ประเมินผลลัพธ์ข้อความและภาพไทย–อังกฤษวันละ 30 งานในกะ 7 ชั่วโมง ตรวจสอบตามคู่มือความปลอดภัย ประเมินพฤติกรรมการปฏิเสธ (Refusal) และความเสี่ยงในเคสที่กำกวมหรืออ่อนไหว',
-        en: 'Completed 30 evaluation tasks/day over 7-hour shifts, rating Thai/English text and image responses against safety guidelines, refusal behavior, and harmful-output risks on ambiguous cases.',
-      },
-      {
-        th: 'เปรียบเทียบคำตอบ 1–4 ตัวเลือกต่อ Prompt โดยให้คะแนนครบ 6–10 มิติอย่างสม่ำเสมอทุกงาน',
-        en: 'Compared 1–4 responses per prompt, scoring each across 6–10 criteria dimensions consistently across tasks.',
-      },
-      {
-        th: 'เขียนข้อเสนอแนะสำหรับ Edge Cases จนได้รับเลือกนำไปปรับใช้หรือขยายความในคู่มือถึง 20 รายการ ภายใต้มาตรการรักษาความลับอย่างเคร่งครัด',
-        en: 'Wrote feedback on edge cases; 20 items were adopted or led to guideline clarifications while handling sensitive material under confidentiality.',
-      },
-    ],
-    tools: ['LLM Safety', 'Multimodal Rating', 'Edge-Case Feedback'],
   },
   {
     id: 'lilt',
