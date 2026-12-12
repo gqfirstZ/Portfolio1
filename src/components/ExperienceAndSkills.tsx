@@ -364,51 +364,61 @@ export function ExperienceAndSkills({ lang }: ExperienceAndSkillsProps) {
       </section>
 
       {/* Full-Resolution Capture Lightbox from Experience Timeline */}
-      {previewEvidence && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={previewEvidence.title[lang]}
-          onClick={() => setPreviewEvidence(null)}
-          className="fixed inset-0 z-50 bg-[#1B261E]/85 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-5xl max-h-[90vh] bg-[#F7F8F4] border border-[#DCE2D4] rounded-[4px] overflow-hidden flex flex-col shadow-xl"
+      <AnimatePresence>
+        {previewEvidence && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.18 }}
+            role="dialog"
+            aria-modal="true"
+            aria-label={previewEvidence.title[lang]}
+            onClick={() => setPreviewEvidence(null)}
+            className="fixed inset-0 z-50 bg-[#1B261E]/85 backdrop-blur-xs flex items-center justify-center p-4 sm:p-8"
           >
-            <div className="px-5 py-4 border-b border-[#DCE2D4] flex items-center justify-between gap-4 bg-[#FFFFFF]">
-              <div className="min-w-0">
-                <p className="text-xs font-medium text-[#2E5A44]">
-                  {previewEvidence.company} · {previewEvidence.platform}
-                </p>
-                <h3 className="mt-0.5 font-serif text-base sm:text-lg font-normal text-[#1B261E] truncate">
-                  {previewEvidence.title[lang]}
-                </h3>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.98 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.98 }}
+              transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-5xl max-h-[90vh] bg-[#F7F8F4] border border-[#DCE2D4] rounded-[4px] overflow-hidden flex flex-col shadow-xl"
+            >
+              <div className="px-5 py-4 border-b border-[#DCE2D4] flex items-center justify-between gap-4 bg-[#FFFFFF]">
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-[#2E5A44]">
+                    {previewEvidence.company} · {previewEvidence.platform}
+                  </p>
+                  <h3 className="mt-0.5 font-serif text-base sm:text-lg font-normal text-[#1B261E] truncate">
+                    {previewEvidence.title[lang]}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPreviewEvidence(null)}
+                  aria-label="Close capture preview"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-[3px] text-[#4E5D52] hover:text-[#1B261E] hover:bg-[#EEF1E8] transition-colors cursor-pointer shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setPreviewEvidence(null)}
-                aria-label="Close capture preview"
-                className="inline-flex items-center justify-center w-9 h-9 rounded-[3px] text-[#4E5D52] hover:text-[#1B261E] hover:bg-[#EEF1E8] transition-colors cursor-pointer shrink-0"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
 
-            <div className="p-4 sm:p-6 overflow-y-auto bg-[#EEF1E8]/60 flex flex-col items-center">
-              <img
-                src={previewEvidence.src}
-                alt={previewEvidence.alt[lang]}
-                referrerPolicy="no-referrer"
-                className="max-h-[65vh] w-auto max-w-full rounded-[3px] border border-[#DCE2D4] bg-[#FFFFFF]"
-              />
-              <p className="mt-4 text-sm text-[#4E5D52] leading-relaxed max-w-3xl text-center">
-                {previewEvidence.caption[lang]}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="p-4 sm:p-6 overflow-y-auto bg-[#EEF1E8]/60 flex flex-col items-center">
+                <img
+                  src={previewEvidence.src}
+                  alt={previewEvidence.alt[lang]}
+                  referrerPolicy="no-referrer"
+                  className="max-h-[65vh] w-auto max-w-full rounded-[3px] border border-[#DCE2D4] bg-[#FFFFFF]"
+                />
+                <p className="mt-4 text-sm text-[#4E5D52] leading-relaxed max-w-3xl text-center">
+                  {previewEvidence.caption[lang]}
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 }

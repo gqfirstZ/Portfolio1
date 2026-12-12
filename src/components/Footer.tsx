@@ -7,15 +7,15 @@ interface FooterProps {
 
 export function Footer({ lang }: FooterProps) {
   return (
-    <footer className="border-t border-[#DCE2D4] bg-[#F7F8F4] py-12">
-      <div className="max-w-[1160px] mx-auto px-6">
+    <footer className="border-t border-[#DCE2D4]/80 bg-[#F7F8F4] py-12">
+      <div className="max-w-[1120px] mx-auto px-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div>
-            <p className="font-serif text-lg font-medium text-[#1B261E]">
+            <p className="font-serif text-lg font-normal text-[#1B261E]">
               {PROFILE.fullName}
             </p>
-            <p className="mt-1 text-sm text-[#4E5D52]">
-              {PROFILE.title[lang]} · {PROFILE.location[lang]}
+            <p className="mt-1 text-xs sm:text-sm text-[#4E5D52]">
+              AI Data Specialist · {PROFILE.location[lang]}
             </p>
           </div>
 
@@ -64,19 +64,16 @@ export function Footer({ lang }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-[#DCE2D4] flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#68776B]">
+        <div className="mt-8 pt-6 border-t border-[#DCE2D4]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-[#68776B]">
           <p>
-            © {new Date().getFullYear()} {PROFILE.fullName}.{' '}
-            {lang === 'th'
-              ? 'จัดทำขึ้นเพื่อแสดงประสบการณ์จริงและเปิดโอกาสในการร่วมงาน'
-              : 'Crafted to showcase real AI evaluation experience and open collaboration.'}
+            © {new Date().getFullYear()} {PROFILE.fullName}. Crafted to showcase verified AI evaluation experience and open collaboration.
           </p>
 
           <a
             href="#top"
             className="inline-flex items-center gap-1.5 text-[#4E5D52] hover:text-[#1B261E] transition-colors whitespace-nowrap self-start sm:self-auto"
           >
-            <span>{lang === 'th' ? 'กลับขึ้นด้านบน' : 'Back to top'}</span>
+            <span>Back to top</span>
             <ArrowUp className="w-3.5 h-3.5" />
           </a>
         </div>
